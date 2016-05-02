@@ -1,1 +1,1 @@
-Import from https://people.redhat.com/sgrubb/audit/audit-state-diagram.png
+![Audit State Diagram](https://github.com/linux-audit/audit-documentation/blob/master/wiki_graphics/spec-audit_state_diagram/audit-state-diagram.png)
