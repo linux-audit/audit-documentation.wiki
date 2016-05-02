@@ -1,1 +1,1 @@
-TBD
+Import from https://people.redhat.com/sgrubb/audit/audit-events.txt
