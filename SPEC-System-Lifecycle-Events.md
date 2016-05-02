@@ -1,0 +1,1 @@
+Import from https://people.redhat.com/sgrubb/audit/system-lifecycle.txt
