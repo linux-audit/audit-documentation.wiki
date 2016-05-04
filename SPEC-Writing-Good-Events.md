@@ -36,19 +36,10 @@ If the value side is text and needs more than one word to explain its meaning, t
 
 Field Names
 -----------
-Field names in a record should be consistent so that the parser can make sense of the value associated with a field. When writing events, always use a known field name and don't make one up. If nothing fits, take a guess and make sure you check with the linux-audit mail list to see if it's acceptable. Always make the field name completely lower case and no capitalization. If you have a need to make the name compound - e.g. prefixed - then use a hyphen to "glue" the two pieces together. The value associated with the field needs to have the same formatting as listed here or translations of the values can have errors. The following list enumerates known field names:
+Field names in a record should be consistent so that the parser can make sense of the value associated with a field. When writing events, always use a known field name and don't make one up. If nothing fits, take a guess and make sure you check with the linux-audit mail list to see if it's acceptable. Always make the field name completely lower case and no capitalization. If you have a need to make the name compound - e.g. prefixed - then use a hyphen to "glue" the two pieces together. The value associated with the field needs to have the same formatting as listed here or translations of the values can have errors.
 
-_NOTE - This list is no longer maintained in this document. A short sample is listed below to illustrate the information collected. The full list can be retrieved as a csv file from http://people.redhat.com/sgrubb/audit/field-dictionary.csv_
-
-* a? - numeric, the arguments to a syscall
-* acct - encoded, a user's account name
-* addr - the remote address that the user is connecting from
-* arch - numeric, the elf architecture flags
-* argc - numeric, the number of arguments to an execve syscall
-* audit_backlog_limit - numeric, audit system's backlog queue size
-* audit_enabled - numeric, audit systems's enable/disable status
-* audit_failure - numeric, audit system's failure mode
-* auid - numeric, login user id
+The current field database can be found here:
+* https://github.com/linux-audit/audit-documentation/blob/master/specs/fields/field-dictionary.csv
 
 Maintenance
 -----------
