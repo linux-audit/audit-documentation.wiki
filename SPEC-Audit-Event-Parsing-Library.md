@@ -1,7 +1,3 @@
-
-Audit Event Parsing Library Specifications
-==========================================
-
 Definitions
 -----------
 An audit event is all records that have the same host (node), timestamp, and
