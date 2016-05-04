@@ -145,7 +145,7 @@ associated with the field needs to have the same formatting as listed here or tr
 	role - alphanumeric, user's SE linux role
 	rport - numeric, remote port number
 	saddr - encoded, struct socket address structure
-        sauid - numeric, sending login user id
+	sauid - numeric, sending login user id
 	scontext - alphanumeric, the subject's context string
 	selected-context - alphanumeric, new MAC context assigned to session
 	seuser - alphanumeric, user's SE Linux user acct
@@ -156,7 +156,7 @@ associated with the field needs to have the same formatting as listed here or tr
 	spid - numeric, sending process id
 	subj- alphanumeric, lspp subject's context string
 	success - alphanumeric, whether the syscall was successful or not
-        suid - numeric, sending user id
+	suid - numeric, sending user id
 	syscall - numeric, the syscall number in effect when the event occurred
 	table - alphanumeric, netfilter table name
 	tclass - alphanumeric, target's object classification
