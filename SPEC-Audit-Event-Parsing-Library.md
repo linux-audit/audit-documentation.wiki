@@ -1,52 +1,26 @@
 Definitions
 -----------
-An audit event is all records that have the same host (node), timestamp, and
-serial number. Each event on a host (node) has a unique timestamp and serial
-number. An event is composed of multiple records which have information about
-different aspects of an audit event. All events contain information pertaining
-to where something happened (node), when it happened, what did it (subject),
-what was done, to what (object), and the result of the action. Each record
-is denoted by a type which indicates what fields will follow. Information in
-the fields are held by a name/value pair that contains an '=' between them.
-Each field is separated from one another by a space.
-
+An audit event is all records that have the same host (node), timestamp, and serial number. Each event on a host (node) has a unique timestamp and serial number. An event is composed of multiple records which have information about different aspects of an audit event. All events contain information pertaining to where something happened (node), when it happened, what did it (subject), what was done, to what (object), and the result of the action. Each record is denoted by a type which indicates what fields will follow. Information in the fields are held by a name/value pair that contains an '=' between them. Each field is separated from one another by a space.
 
 Ground Rules
 ------------
-All functions that begin with ausearch are related to searching for a subset
-of events based on certain criteria. All functions that begin with auparse
-are used to access events, records, and fields sequentially and without
-regard to any search options that may be in effect. All functions return 1
-on success and 0 on failure unless otherwise noted. Where the return type is
-a char pointer, NULL will indicate failure. The data structures will be
-hidden from the external application. Access to fields is a name/value style.
-You access the fields through functions that either return a pointer to a
-zero-terminated array of ASCII characters or integral values. Every function
-(except auparse_init) takes a parameter, au, which is the internal state
-information for the current query.
-
+All functions that begin with ausearch are related to searching for a subset of events based on certain criteria. All functions that begin with auparse are used to access events, records, and fields sequentially and without regard to any search options that may be in effect. All functions return 1 on success and 0 on failure unless otherwise noted. Where the return type is a char pointer, NULL will indicate failure. The data structures will be hidden from the external application. Access to fields is a name/value style. You access the fields through functions that either return a pointer to a zero-terminated array of ASCII characters or integral values. Every function (except auparse_init) takes a parameter, au, which is the internal state information for the current query.
 
 Name-Value Matching Operators
 -----------------------------
-The ausearch_ functions will select records in its search results based on
-operators used for matching name/value pairs. For fields that are numeric,
-the following mathematical operators are allowed:  =,!=,>,=>,<,<=. The field
-is converted to a number before matching is done. 
+The ausearch_ functions will select records in its search results based on operators used for matching name/value pairs. For fields that are numeric, the following mathematical operators are allowed:  =,!=,>,=>,<,<=. The field is converted to a number before matching is done. 
 
-For fields that are non-numeric, the operators in use will be: 
-	=	The string completely matches
-	!=	The string does not match
-	~	A substring match is done
-	regex	Regular expression is used
+For fields that are non-numeric, the operators in use will be:
 
+* = - The string completely matches
+* != - The string does not match
+* ~ - A substring match is done
+* \<regex\> - Regular expression is used
 
 Field Names
 -----------
-Fields names in a record should be consistent so that the parser can make
-sense of the value associated with a field. When writing events, always use
-a known field name and don't make one up if at all possible. The value
-associated with the field needs to have the same formatting as listed here or
-translation can error. The following list enumerates known field names:
+Fields names in a record should be consistent so that the parser can make sense of the value associated with a field. When writing events, always use a known field name and don't make one up if at all possible. The value
+associated with the field needs to have the same formatting as listed here or translation can error. The following list enumerates known field names:
 
 	a? - numeric, the arguments to a syscall
 	acct - encoded, a user's account name
@@ -199,7 +173,6 @@ translation can error. The following list enumerates known field names:
 	vm - encoded, virtual machine name
 	vm-ctx - alphanumeric, the vm's context string
 	watch - encoded, file name in a watch record
-
 
 Functions
 ---------
