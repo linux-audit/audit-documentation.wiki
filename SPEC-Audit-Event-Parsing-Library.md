@@ -22,6 +22,8 @@ Field Names
 Fields names in a record should be consistent so that the parser can make sense of the value associated with a field. When writing events, always use a known field name and don't make one up if at all possible. The value
 associated with the field needs to have the same formatting as listed here or translation can error. The following list enumerates known field names:
 
+_NOTE - This list is no longer maintained in this document. A short sample is listed below to illustrate the information collected. The full list can be retrieved as a csv file from http://people.redhat.com/sgrubb/audit/field-dictionary.csv_
+
 	a? - numeric, the arguments to a syscall
 	acct - encoded, a user's account name
 	addr - the remote address that the user is connecting from
