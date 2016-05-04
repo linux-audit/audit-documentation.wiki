@@ -178,71 +178,96 @@ _NOTE - This list is no longer maintained in this document. A short sample is li
 
 Functions
 ---------
-auparse_state_t - is an opaque data type used for maintaining library state.
+* `auparse_state_t`  
+An opaque data type used for maintaining library state.
 
-typedef enum { AUSOURCE_LOGS, AUSOURCE_FILE, AUSOURCE_FILE_ARRAY, AUSOURCE_BUFFER, AUSOURCE_BUFFER_ARRAY } ausource_t;
+* `typedef enum { AUSOURCE_LOGS, AUSOURCE_FILE, AUSOURCE_FILE_ARRAY, AUSOURCE_BUFFER, AUSOURCE_BUFFER_ARRAY } ausource_t;`  
 
-auparse_state_t *auparse_init(ausource_t source, const void *b, size_t s) - allow init of library. Set data source: logs, file, null terminated array of filenames, buffer, null terminated array of addresses. The pointer 'b' is used to set the file name or pass the buff when those types are given. If buffers
-are used for the source, the 's' parameter shall denote the buffer size. All buffers should be a uniform size. Unused portions should be filled with 0's to prevent the interpretation of uninitialized memory.
+* `auparse_state_t *auparse_init(ausource_t source, const void *b, size_t s);`  
+Allow init of library. Set data source: logs, file, null terminated array of filenames, buffer, null terminated array of addresses. The pointer 'b' is used to set the file name or pass the buff when those types are given. If buffers are used for the source, the 's' parameter shall denote the buffer size. All buffers should be a uniform size. Unused portions should be filled with 0's to prevent the interpretation of uninitialized memory.
 
-int auparse_reset(auparse_state_t *au) - reset all internal cursors to the beginning.
+* `int auparse_reset(auparse_state_t *au);`  
+Reset all internal cursors to the beginning.
 
-typedef enum { AUSEARCH_STOP_EVENT, AUSEARCH_STOP_RECORD, AUSEARCH_STOP_FIELD } austop_t;
+* `typedef enum { AUSEARCH_STOP_EVENT, AUSEARCH_STOP_RECORD, AUSEARCH_STOP_FIELD } austop_t;`  
 
-int ausearch_set_param(auparse_state_t *au, const char *field, const char *op, const char *value, austop_t where) - set search options. The field would be the left hand side of the audit name/value pairs. The op
+* `int ausearch_set_param(auparse_state_t *au, const char *field, const char *op, const char *value, austop_t where);`  
+Set search options. The field would be the left hand side of the audit name/value pairs. The op
 would be the operator described in the section above telling how to match. The value would be the right hand side of the audit field name/value pairs. The where parameter tells the search library where to place the internal cursor when a match is found. It could be on first field of first record, first field of record containing the match, or the field that matches. This function my be called more than once to set a compound search condition. Each search statement passed in forms an "and" with anything else already in the search
 rule.
 
-int ausearch_clear_param(auparse_state_t *au) - clears any set search rule currently in effect.
+* `int ausearch_clear_param(auparse_state_t *au);`  
+Clears any set search rule currently in effect.
 
-int ausearch_next_event(auparse_state_t *au) - traverse to the next event that yields a match based on the given search criteria.
+* `int ausearch_next_event(auparse_state_t *au);`  
+Traverse to the next event that yields a match based on the given search criteria.
 
-int auparse_next_event(auparse_state_t *au) - traverse to next event. This allows access to time and serial number.
+* `int auparse_next_event(auparse_state_t *au);`  
+Traverse to next event. This allows access to time and serial number.
 
-typedef struct<br>
-{<br>
-  time_t sec;             // Event seconds<br>
-  unsigned int milli;     // millisecond of the timestamp<br>
-  unsigned long serial;   // Serial number of the event<br>
-  const char *host;	  // Machine's name<br>
-} event_t;
+* `typedef struct {`  
+`    time_t sec;             // Event seconds`  
+`    unsigned int milli;     // Millisecond of the timestamp`  
+`    unsigned long serial;   // Serial number of the event`  
+`    const char *host;	  // Machine's name`  
+`} event_t;`  
 
-const event_t *auparse_get_timestamp(auparse_state_t *au) - retrieve time stamp of current record.
+* `const event_t *auparse_get_timestamp(auparse_state_t *au);`  
+Retrieve time stamp of current record.
 
-time_t auparse_get_time(auparse_state_t *au) - retrieve time in seconds of current record.
+* `time_t auparse_get_time(auparse_state_t *au);`  
+Retrieve time in seconds of current record.
 
-time_t auparse_get_milli(auparse_state_t *au) - retrieve milliseconds time of current record.
-unsigned long auparse_get_serial(auparse_state_t *au) - retrieve serial number of current record.
+* `time_t auparse_get_milli(auparse_state_t *au);`  
+Retrieve milliseconds time of current record.
 
-const char *auparse_get_node(auparse_state_t *au) - retrieve host (node) name of current record.
+* `unsigned long auparse_get_serial(auparse_state_t *au);`  
+Retrieve serial number of current record.
 
-int auparse_timestamp_compare(event_t *e1, event_t *e2) - compare 2 timestamps. The results are either less than, equal to, or greater than 0 if e1 is found to be respectively less than, equal to, or greater than e2.
+* `const char *auparse_get_node(auparse_state_t *au);`  
+Retrieve host (node) name of current record.
 
-int auparse_first_record(auparse_state_t *au) - set iterator to first record in current event.
+* `int auparse_timestamp_compare(event_t *e1, event_t *e2);`  
+Compare 2 timestamps. The results are either less than, equal to, or greater than 0 if e1 is found to be respectively less than, equal to, or greater than e2.
 
-int auparse_next_record(auparse_state_t *au) - traverse to next record in event. This allows access to the event type.
+* `int auparse_first_record(auparse_state_t *au);`  
+Set iterator to first record in current event.
 
-int auparse_get_type(auparse_state_t *au) - retrieve type of current record.
+* `int auparse_next_record(auparse_state_t *au);`  
+Traverse to next record in event. This allows access to the event type.
 
-int auparse_first_field(auparse_state_t *au) - set field pointer to first in current record.
+* `int auparse_get_type(auparse_state_t *au);`  
+Retrieve type of current record.
 
-int auparse_next_field(auparse_state_t *au)  - traverse the fields in a record.
+* `int auparse_first_field(auparse_state_t *au);`  
+Set field pointer to first in current record.
 
-const char *auparse_get_record_text(auparse_state_t *au) - return a pointer to the full, unparsed record.
+* `int auparse_next_field(auparse_state_t *au);`
+Traverse the fields in a record.
 
-const char *auparse_find_field(auparse_state_t *au, const char *name) - find a given field in a event or record.  Name is the left hand side of the name/value pair. Returns pointer to the value as ascii text.
+* `const char *auparse_get_record_text(auparse_state_t *au);`  
+Return a pointer to the full, unparsed record.
 
-const char *auparse_find_field_next(auparse_state_t *au) - find the next occurrence of that field in the same record. Returns pointer to the value as ascii text.
+* `const char *auparse_find_field(auparse_state_t *au, const char *name);`  
+Find a given field in a event or record.  Name is the left hand side of the name/value pair. Returns pointer to the value as ascii text.
 
-const char *auparse_get_field_name(auparse_state_t *au) - return current field name as a string.
+* `const char *auparse_find_field_next(auparse_state_t *au);`  
+Find the next occurrence of that field in the same record. Returns pointer to the value as ascii text.
 
-const char *auparse_get_field_str(auparse_state_t *au) - return current field value as a string.
+* `const char *auparse_get_field_name(auparse_state_t *au);`  
+Return current field name as a string.
 
-int auparse_get_field_int(auparse_state_t *au) -  return current field value as an int.
+* `const char *auparse_get_field_str(auparse_state_t *au);`  
+Return current field value as a string.
 
-const char *auparse_interpret_field(auparse_state_t *au) - interpret the current field.
+* `int auparse_get_field_int(auparse_state_t *au);`  
+Return current field value as an int.
 
-int auparse_destroy(auparse_state_t *au) - free all data structures and close file descriptors.
+* `const char *auparse_interpret_field(auparse_state_t *au);`  
+Interpret the current field.
+
+* `int auparse_destroy(auparse_state_t *au);`  
+Free all data structures and close file descriptors.
 
 
 Code Example
