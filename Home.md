@@ -2,11 +2,11 @@
 
 The Linux Audit Documentation project is intended to hold documentation and specifications related to the Linux Audit project.
 
-# Reporting Bugs and Requesting Features
+# Bug and Feature Requests
 
 We have a page describing the process for reporting and bugs and requesting features.
 
-[Bug and Feature Requests](https://github.com/linux-audit/audit-documentation/wiki/Reporting-Bugs-and-Requesting-New-Features)
+[Reporting Bugs and Feature Requests](https://github.com/linux-audit/audit-documentation/wiki/Reporting-Bugs-and-Requesting-New-Features)
 
 # Mailing List
 
