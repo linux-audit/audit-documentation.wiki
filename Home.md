@@ -2,18 +2,39 @@
 
 The Linux Audit Documentation project is intended to hold documentation and specifications related to the Linux Audit project.
 
+# Reporting Bugs and Requesting Features
+
+We have a page describing the process for reporting and bugs and requesting features.
+
+[Bug and Feature Requests](https://github.com/linux-audit/audit-documentation/wiki/Reporting-Bugs-and-Requesting-New-Features)
+
 # Mailing List
 
 All upstream discussion happens on the Linux Audit mailing list.
 
-[Mailing List](https://www.redhat.com/mailman/listinfo/linux-audit)
-
+[Mailing List](https://www.redhat.com/mailman/listinfo/linux-audit)  
 [Mailing List Archive](https://www.redhat.com/archives/linux-audit)
 
-# Kernel and Userspace Wikis
+# Documentation
 
-The Wikis for the kernel audit subsystem and audit userspace have information specific to their respective projects.
+Several audit specification documents exist to describe the proper behavior of the Linux Audit system.
 
-[Linux Audit Kernel Wiki](https://github.com/linux-audit/audit-kernel/wiki)
+[Writing Audit Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Writing-Good-Events)  
+[Audit System Lifecycle Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-System-Lifecycle-Events)  
+[Audit User Account Lifecycle Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-User-Account-Lifecycle-Events)  
+[Audit User Login Lifecycle Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-User-Login-Lifecycle-Events)  
+[Audit Event Parsing Library](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Audit-Event-Parsing-Library)  
+[Audit State Diagram](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Audit-System-State-Diagram)  
+[Audit Daemon Real Time Event Interface](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Auditd-Real-Time-Event-Interface)  
+[Audit Event Enrichment](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Audit-Event-Enrichment)  
 
-[Linux Audit Userspace Wiki](https://github.com/linux-audit/audit-userspace/wiki)
+Beyond the documents above, the wikis for the kernel audit subsystem and audit userspace have information specific to their respective projects.
+
+[Kernel Wiki](https://github.com/linux-audit/audit-kernel/wiki)  
+[Userspace Wiki](https://github.com/linux-audit/audit-userspace/wiki)
+
+# Presentations
+
+The audit presentations are listed on the page below.
+
+[Audit Presentations](https://github.com/linux-audit/audit-documentation/wiki/Presentations)
