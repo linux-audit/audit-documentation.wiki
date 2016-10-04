@@ -1,5 +1,3 @@
-**NOTE:** Please read the following carefully, the audit userspace project has special bug reporting and feature request rules.
-
 ## Kernel, Testsuite, and Documentation Issues
 
 Whenever possible, bugs reports and feature requests should be entered as GitHub issues in the relevant repository.  If you do not have a GitHub account, or you are not comfortable entering a new issue, you can report the problem to the mailing list.
