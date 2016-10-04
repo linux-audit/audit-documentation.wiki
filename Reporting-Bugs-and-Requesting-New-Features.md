@@ -1,19 +1,29 @@
-# Reporting Bugs
+**NOTE:** Please read the following carefully, the audit userspace project has special bug reporting and feature request rules.
 
-Whenever possible, bugs against the upstream kernel and audit userspace should be reported as GitHub issues in the relevant repository.  If you do not have a GitHub account, or you are not comfortable entering a new issue, you can report the problem to the mailing list.
+# Reporting Bugs and Requesting Features
 
-[Kernel Issues](https://github.com/linux-audit/audit-kernel/issues)
+## Kernel, Testsuite, and Documentation Issues
 
-[Userspace Issues](https://github.com/linux-audit/audit-userspace/issues)
+Whenever possible, bugs reports and feature requests should be entered as GitHub issues in the relevant repository.  If you do not have a GitHub account, or you are not comfortable entering a new issue, you can report the problem to the mailing list.
 
-[Mailing List](https://www.redhat.com/mailman/listinfo/linux-audit)
+### Issue Trackers
 
-# Requesting New Features
+* [linux-audit/audit-kernel](https://github.com/linux-audit/audit-kernel/issues)
+* [linux-audit/audit-testsuite](https://github.com/linux-audit/audit-testsuite/issues)
+* [linux-audit/audit-documentation](https://github.com/linux-audit/audit-documentation/issues)
 
-If you would like to request a new audit feature, you can create a new GitHub issue in the relevant repository.  If you do not have a GitHub account, or you are not comfortable entering a new issue, you can request the new feature on the mailing list.
+### Mailing List
 
-[Kernel Issues](https://github.com/linux-audit/audit-kernel/issues)
+* [linux-audit @ redhat.com](https://www.redhat.com/mailman/listinfo/linux-audit)
 
-[Userspace Issues](https://github.com/linux-audit/audit-userspace/issues)
+## Userspace
 
-[Mailing List](https://www.redhat.com/mailman/listinfo/linux-audit)
+The audit userspace package maintainer does not regularly monitor or respond to GitHub issues so all bug and feature requests should either be entered in the Red Hat Bugzilla instance or sent to the mailing list.
+
+### Bugzilla
+
+* [Red Hat Bugzilla](https://bugzilla.redhat.com)
+
+### Mailing List
+
+* [linux-audit @ redhat.com](https://www.redhat.com/mailman/listinfo/linux-audit)
