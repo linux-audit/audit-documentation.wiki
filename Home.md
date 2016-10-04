@@ -6,7 +6,7 @@ The Linux Audit Documentation project is intended to hold documentation and spec
 
 We have a page describing the process for reporting and bugs and requesting features.
 
-[Reporting Bugs and Feature Requests](https://github.com/linux-audit/audit-documentation/wiki/Reporting-Bugs-and-Requesting-New-Features)
+[Reporting Bugs and Feature Requests](https://github.com/linux-audit/audit-documentation/wiki/Reporting-Bugs-and-Requesting-Features)
 
 # Mailing List
 
