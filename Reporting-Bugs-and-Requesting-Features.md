@@ -1,6 +1,6 @@
 ## Kernel, Testsuite, and Documentation
 
-Whenever possible, bugs reports and feature requests should be entered as GitHub issues in the relevant repository.  If you do not have a GitHub account, or you are not comfortable entering a new issue, you can report the problem to the mailing list.
+Whenever possible, bugs reports and feature requests should be entered as GitHub issues in the relevant repository; patches should be sent to the mailing list.  If you do not have a GitHub account, or you are not comfortable entering a new issue, you can report the problem to the mailing list.
 
 ### Issue Trackers
 
@@ -14,7 +14,7 @@ Whenever possible, bugs reports and feature requests should be entered as GitHub
 
 ## Userspace
 
-The audit userspace package maintainer does not regularly monitor or respond to GitHub issues so all bug and feature requests should either be entered in the Red Hat Bugzilla instance or sent to the mailing list.
+The audit userspace package maintainer does not regularly monitor or respond to GitHub issues so all bug and feature requests should either be entered in the Red Hat Bugzilla instance or sent to the mailing list; patches should be sent to the mailing list.
 
 ### Bugzilla
 
