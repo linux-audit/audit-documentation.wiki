@@ -9,3 +9,7 @@ In Fedora, there is a default rule that effectively disables the ability to audi
     ## auditing.
     #-a task,never
     -w /etc/shadow -p w
+
+Then to make the new rules take effect, as root run:
+
+    augenrules --load
