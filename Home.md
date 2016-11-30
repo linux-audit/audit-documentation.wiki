@@ -17,6 +17,10 @@ All upstream discussion happens on the Linux Audit mailing list.
 
 # Documentation
 
+Documents on using and configuring audit.
+
+[Enable Auditing on Fedora](https://github.com/linux-audit/audit-documentation/wiki/HOWTO-Fedora-Enable-Auditing)
+
 Several audit specification documents exist to describe the proper behavior of the Linux Audit system.
 
 [Writing Audit Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Writing-Good-Events)  
