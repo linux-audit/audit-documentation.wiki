@@ -28,7 +28,7 @@ One of the first daemons to start up is the audit daemon. It shall issue an AUDI
 
 If an admin restarts a service to reload its configuration, the init system shall issue an AUDIT_SERVICE_STOP and AUDIT_SERVICE_START event.
 
-When the system is to be shutdown, the init system should start by sending a AUDIT_SYSTEM_SHUTDOWN event. As shutdown proceeds, init shall terminate each running daemon and record a AUDIT_SERVICE_STOP event. The final service to be shutdown should be the audit daemon. It will mark shutdown complete with a
+When the system is to be shutdown, the init system should start by sending an AUDIT_SYSTEM_RUNLEVEL event showing current runlevel and the new level as "6" which is shutdown. Next an AUDIT_SYSTEM_SHUTDOWN event is sent to signify shutdown has started. As shutdown proceeds, init shall terminate each running daemon and record a AUDIT_SERVICE_STOP event. The final service to be shutdown should be the audit daemon. It will mark shutdown complete with a
 AUDIT_DAEMON_END event.
 
 
@@ -38,7 +38,7 @@ All of these events should be done using a call to audit_log_user_message(), the
 
 Boot:
 
-    audit_log_user_message (fd, AUDIT_SYSTEM_BOOT, "init", NULL, NULL, NULL, 1);
+    audit_log_user_message (fd, AUDIT_SYSTEM_BOOT, "", NULL, NULL, NULL, 1);
 
 Runlevel change:
 
@@ -47,7 +47,7 @@ Runlevel change:
 
 Shutdown:
 
-    audit_log_user_message (fd, AUDIT_SYSTEM_SHUTDOWN, "init", NULL, NULL, NULL, 1);
+    audit_log_user_message (fd, AUDIT_SYSTEM_SHUTDOWN, "", NULL, NULL, NULL, 1);
 
 The service events should be sent after the fork so that the pid of the daemon
 is recorded but before the execve. The format of the event is as follows.
