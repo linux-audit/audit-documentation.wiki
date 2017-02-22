@@ -27,6 +27,7 @@ Several audit specification documents exist to describe the proper behavior of t
 [Audit System Lifecycle Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-System-Lifecycle-Events)  
 [Audit User Account Lifecycle Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-User-Account-Lifecycle-Events)  
 [Audit User Login Lifecycle Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-User-Login-Lifecycle-Events)  
+[Virtualization Manager Guest Lifecycle Events](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Virtualization-Manager-Guest-Lifecycle-Events)  
 [Audit Event Parsing Library](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Audit-Event-Parsing-Library)  
 [Audit State Diagram](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Audit-System-State-Diagram)  
 [Audit Daemon Real Time Event Interface](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Auditd-Real-Time-Event-Interface)  
