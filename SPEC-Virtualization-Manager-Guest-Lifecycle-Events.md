@@ -7,17 +7,17 @@ properly reason about status and lifecycle. The following table lists the
 events that comprise virtualization management in the audit trail. The events
 fall into two categories, required and recommended
 
-Required:
-AUDIT_VIRT_CONTROL - Records start/pause/stop of guest  
-AUDIT_VIRT_INTEGRITY_CHECK - Records results of guest integrity test  
-AUDIT_VIRT_MACHINE_ID - Records guest name to be associated with events  
-AUDIT_VIRT_RESOURCE - Records assignment of all resources to guest  
+Required:  
+* AUDIT_VIRT_CONTROL - Records start/pause/stop of guest  
+* AUDIT_VIRT_INTEGRITY_CHECK - Records results of guest integrity test  
+* AUDIT_VIRT_MACHINE_ID - Records guest name to be associated with events  
+* AUDIT_VIRT_RESOURCE - Records assignment of all resources to guest  
 
-Recommended:
-AUDIT_VIRT_CREATE - Records the creation of the guest image  
-AUDIT_VIRT_DESTROY - Records the destruction of the guest image  
-AUDIT_VIRT_MIGRATE_IN - Records information about the arrival of a guest  
-AUDIT_VIRT_MIGRATE_OUT - Records information about the departure of a guest  
+Recommended:  
+* AUDIT_VIRT_CREATE - Records the creation of the guest image  
+* AUDIT_VIRT_DESTROY - Records the destruction of the guest image  
+* AUDIT_VIRT_MIGRATE_IN - Records information about the arrival of a guest  
+* AUDIT_VIRT_MIGRATE_OUT - Records information about the departure of a guest  
 
 Lifecycle of Guest, Required Events
 ===================================
