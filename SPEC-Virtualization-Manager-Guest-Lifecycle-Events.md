@@ -21,22 +21,22 @@ Recommended:
 
 Lifecycle of Guest, Required Events
 ===================================
-When a guest is started, the host's manager will start by sending an
+When a guest is started, the host's manager must start by sending an
 AUDIT_VIRT_MACHINE_ID event to record the name of the vm and some
 identification information and labels if applicable. This is so that utilities
 can use name and identification information in subsequent reports about the
 session.
 
-During start up, the integrity of the guest should be tested. The host should 
-record this using an AUDIT_VIRT_INTEGRITY_CHECK event which should record what
-integrity mechanism was used, pass or fail results, and the action the host
+During start up, the integrity of the guest must be tested. The host must 
+record this using an AUDIT_VIRT_INTEGRITY_CHECK event which must record what
+integrity mechanism was used (including "none"?), pass or fail results, and the action the host
 took as a result of the test.
 
 After this, any device that is assigned to the guest must be recorded using a
-AUDIT_VIRT_RESOURCE event. The event should describe what the device is and
-some identifying attributes such as path, MAC address, etc. In cases where the
+AUDIT_VIRT_RESOURCE event. The event must describe what the device is and
+its identifying attributes such as path, MAC address, UUID, etc. In cases where the
 device has quantitative values associated - like how many cores, amount of
-memory, etc, the old and new values should be recorded. This event should also
+memory, etc, the old and new values must be recorded. This event must also
 be sent any time the guest is modified while running.
 
 The final required event is an AUDIT_VIRT_CONTROL event that records the
@@ -77,4 +77,4 @@ Conclusion
 Having some rules around the auditing of virtualization will allow for
 better analysis of what is happening on a system. This will also allow for
 test suites to be created to spot problems with this common understanding
-of how the virtualization should behave so that apps are corrected.
+of how the virtualization must behave so that apps are corrected.
