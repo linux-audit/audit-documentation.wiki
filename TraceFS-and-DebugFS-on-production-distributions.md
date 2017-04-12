@@ -8,6 +8,6 @@ The preference of a number was to not throw out these records entirely, but to r
 
 However, this led to another more fundamental question which was: "Why do distributions enable DebugFS and TraceFS on default production system installations?".  In particular, this behaviour was noted on RHEL6, RHEL7 and fedora 22 through to rawhide.
 
-These seem like risky things to enable by default rather than simply making them available for troubleshooting should the need arise.
+These seem like risky things to enable by default rather than simply making them available for troubleshooting should the need arise.  Both filesystems allow information to be leaked and functionality to be influenced and are built for troubleshooting rather than with security in mind.
 
 See: https://github.com/linux-audit/audit-kernel/issues/8
