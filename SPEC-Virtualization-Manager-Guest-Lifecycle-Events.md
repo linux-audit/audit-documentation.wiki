@@ -8,10 +8,10 @@ events that comprise virtualization management in the audit trail. The events
 fall into two categories, required and recommended
 
 Required:  
-* AUDIT_VIRT_CONTROL - Records start/pause/stop of guest  
-* AUDIT_VIRT_INTEGRITY_CHECK - Records results of guest integrity test  
 * AUDIT_VIRT_MACHINE_ID - Records guest name to be associated with events  
+* AUDIT_VIRT_INTEGRITY_CHECK - Records results of guest integrity test  
 * AUDIT_VIRT_RESOURCE - Records assignment of all resources to guest  
+* AUDIT_VIRT_CONTROL - Records start/pause/stop of guest  
 
 Recommended:  
 * AUDIT_VIRT_CREATE - Records the creation of the guest image  
