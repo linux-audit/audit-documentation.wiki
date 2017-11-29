@@ -41,6 +41,21 @@ Field names in a record should be consistent so that the parser can make sense o
 The current field database can be found here:
 * https://github.com/linux-audit/audit-documentation/blob/master/specs/fields/field-dictionary.csv
 
+Testing
+-------
+Now that you have written or updated your event, it is time to see how it looks when processed by user space tools. One of the main tests is the ausearch-test test suite. At the moment, its can be downloaded from here (but it will be moved to github in the future):
+
+* http://people.redhat.com/sgrubb/audit/
+
+To run the test suite, untar it, cd into the resulting directory, and run make. Then you can run ./ausearch-test and pass it a path to a log file that has your raw event in it. The test suite should pass with no problems. If it does fail, then it probably indicates that you are using a field that has special searching conditions or that user space needs updating to pick up the new field. Coordinate any failure on the linux-audit mail list.
+
+In addition to checking the general seachability of the new/updated event, you should do the following checks with your new/updated event in a log file by itself:
+
+* ausearch -if your.log --format csv
+* ausearch -if your.log --format text
+
+Both of these should should create something reasonable. In the csv case, this means all columns are filled in. In the text case this means the sentence makes sense about what is happening. If either of these produce something that is not reasonable, then the finding should be coordinated on the linux-audit mail list.
+
 Maintenance
 -----------
 Over time compliance regulations change as do Common Criteria needs. Generally once you write an event, you should never alter it. If you do, it's best to send an email to the linux-audit mail list explaining what the change is prior to implementing the change. This allows people that might have analysis programs to know of the change or discuss options. Additionally, it may be necessary to alter your event to change the formatting or field name or field order over time. So, please get review to make sure everyone agrees and if
