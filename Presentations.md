@@ -1,12 +1,12 @@
 2018 Linux Security Summit, Vancouver
 -------------------
 [Linux Audit: Moving Beyond Kernel Namespaces to Audit Container IDs](http://tricolour.ca/slides/lss-2018-audit-containerid.v3.pdf)
-[Video](https://www.youtube.com/watch?v=8P9U1Dy4kEE)
+([Video](https://www.youtube.com/watch?v=8P9U1Dy4kEE))
 
 2016 Linux Security Summit, Toronto
 -------------------
 [Audit and Namespaces, future in Containers](http://tricolour.ca/slides/lss-2016-audit-namespaces.pdf)
-[Video](https://www.youtube.com/watch?v=iYbZGoTNQ4A)
+([Video](https://www.youtube.com/watch?v=iYbZGoTNQ4A))
 
 2011 Red Hat Summit
 -------------------
