@@ -15,6 +15,10 @@ All upstream discussion happens on the Linux Audit mailing list.
 [Mailing List](https://www.redhat.com/mailman/listinfo/linux-audit)  
 [Mailing List Archive](https://www.redhat.com/archives/linux-audit)
 
+# IRC (chat)
+
+[#audit on Libera.chat](ircs://irc.libera.chat:6697/#audit)
+
 # Documentation
 
 Documents on using and configuring audit.
