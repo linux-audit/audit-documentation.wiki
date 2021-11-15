@@ -5,8 +5,10 @@ An audit event is all records that have the same host (node), timestamp, and ser
 
 Ground Rules
 ------------
-The audit daemon will start up a program when its "dispatcher=" line is non-NULL. The program will be started as root. Therefore, please take care to ensure the program is safe with those capabilities or shed them. The program should not fork and call setsid since that would escape the audit daemon's grip on the program. (Its ok to fork child processes.) When the audit daemon starts the dispatcher process, it opens stdin to the socketpair used to pass events. So, the dispatcher only needs to read stdin. The dispatcher should never send
+Prior to audit-3.0, the audit daemon will start up a program when its "dispatcher=" line is non-NULL. The program will be started as root. Therefore, please take care to ensure the program is safe with those capabilities or shed them. The program should not fork and call setsid since that would escape the audit daemon's grip on the program. (Its ok to fork child processes.) When the audit daemon starts the dispatcher process, it opens stdin to the socketpair used to pass events. So, the dispatcher only needs to read stdin. The dispatcher should never send
 anything back to the audit daemon. It doesn't listen for anything and you might fill up the buffers. The dispatcher must read the events as fast as possible since the IPC communication buffers have a limited size.
+
+As of audit-3.0 and later, the audit daemon handles dispaching events directly. It looks through /etc/audit/plugins.d/ and reads all config files. If the line with active is yes, it will start the program and pass events to stdin. The plugin should not send any data to the audit daemon. It's not listening for anything.
 
 Signals
 -------
@@ -23,8 +25,9 @@ The audit daemon sends 2 things for each record: a header and the full data. The
             uint32_t        size;   /* Size of data following the header */
     };
 
-Currently, the version number is 0. The above data structure is valid only when the first 32 bits == 0. Any changes to the structure will be made at the end so that the first 32 bytes will always be the version number. 
-Dispatchers should look for this number and handle the data structure appropriately - which may mean exitting with a message in syslog.
+The version number determines what the format of the is. There are currently 2 formats. The first is version 0. It is just the raw record as it came from the kernel. It starts with msg=. The other format is version 1, which indicates that the record has been completely formatted as you would find in the audit logs. The record starts with type= and enriched data may have been added at the end of the record if the daemon has that enabled. Currently, the default version number is 1. The above data structure is valid only when the first 32 bits == 0. Any changes to the structure will be made at the end so that the first 32 bytes will always be the version number. Dispatchers should look for the version number and handle the data structure appropriately - which may mean exiting with a message in syslog.
+
+Plugins with format = string do not need to worry about the version because they get the record as described for version 2. This record is suitable to be used with auparse.
 
 Example Code
 ------------
