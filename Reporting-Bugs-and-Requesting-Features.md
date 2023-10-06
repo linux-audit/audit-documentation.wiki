@@ -10,7 +10,7 @@ Whenever possible, bugs reports and feature requests should be entered as GitHub
 
 ### Mailing List
 
-* [linux-audit @ redhat.com](https://www.redhat.com/mailman/listinfo/linux-audit)
+* [audit @ vger.kernel.org](http://vger.kernel.org/vger-lists.html#audit)
 
 ## Userspace
 
