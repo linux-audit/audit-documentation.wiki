@@ -8,7 +8,6 @@ In Fedora, there is a default rule that effectively disables the ability to audi
     ## with this rule in effect.  Remove it if you need syscall
     ## auditing.
     #-a task,never
-    -w /etc/shadow -p w
 
 Then to make the new rules take effect, as root run:
 
