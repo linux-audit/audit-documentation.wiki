@@ -4,6 +4,7 @@ Whenever possible, bugs reports and feature requests should be entered as GitHub
 
 ### Issue Trackers
 
+* [linux-audit/audit-userspace](https://github.com/linux-audit/audit-userspace/issues)
 * [linux-audit/audit-kernel](https://github.com/linux-audit/audit-kernel/issues)
 * [linux-audit/audit-testsuite](https://github.com/linux-audit/audit-testsuite/issues)
 * [linux-audit/audit-documentation](https://github.com/linux-audit/audit-documentation/issues)
