@@ -10,10 +10,13 @@ We have a page describing the process for reporting and bugs and requesting feat
 
 # Mailing List
 
-All upstream discussion happens on the Linux Audit mailing list.
+All upstream discussion happens on the Linux Audit mailing lists.
 
-[Mailing List](https://www.redhat.com/mailman/listinfo/linux-audit)  
-[Mailing List Archive](https://www.redhat.com/archives/linux-audit)
+* Audit userspace tools mailing list
+  * [osci.io](https://lists.linux-audit.osci.io/archives/list/linux-audit@lists.linux-audit.osci.io)
+
+* Upstream audit kernel mailing list
+  * [lore.kernel.org](https://lore.kernel.org/audit)  
 
 # IRC (chat)
 
