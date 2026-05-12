@@ -42,6 +42,7 @@ Several audit specification documents exist to describe the proper behavior of t
 [Audit Field Dictionary](https://github.com/linux-audit/audit-documentation/blob/master/specs/fields/field-dictionary.csv)  
 [Audit Message Ranges](https://github.com/linux-audit/audit-documentation/blob/master/specs/messages/message-dictionary-ranges.txt)  
 [Audit Message Dictionary](https://github.com/linux-audit/audit-documentation/blob/master/specs/messages/message-dictionary.csv)  
+[Remote Logging TLS Requiremnents](https://github.com/linux-audit/audit-documentation/wiki/SPEC-Remote-Logging-TLS-Requirements)
 
 Beyond the documents above, the wikis for the kernel audit subsystem and audit userspace have information specific to their respective projects.
 
