@@ -25,7 +25,7 @@ Terminology:
 
 ## Source Requirements
 
-`audit-ASSESSMENT-extra-high-1.md` identified these needed improvements:
+Previous plans identified these areas of needed improvements:
 
 - Implement TLS 1.3 with mutual authentication.
 - Make cleartext TCP a legacy mode with loud documentation and ideally a
@@ -46,7 +46,7 @@ The original list is also underspecified. It does not define the PSK security
 model, OpenSSL version strategy, FIPS behavior, PQC behavior, secret
 rotation, failure semantics, configuration surface, or enrollment workflow.
 
-`audit-ASSESSMENT-consolidated.md` adds several useful constraints:
+The initial plans had several useful constraints:
 
 - `T_TLS` already exists in auditd and `audisp-remote` config enums, but TLS
   is not exposed in the parser tables and is not implemented in transport
@@ -813,7 +813,7 @@ The original assessment should be extended with these TLS-only requirements:
   https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips
 - RFC 8446, TLS 1.3, including PSK and 0-RTT replay considerations.
   https://www.rfc-editor.org/rfc/rfc8446
-- NIAP Functional Package for TLS, Version 2.1, used as a general
+- [NIAP Functional Package for TLS, Version 2.1](https://www.niap-ccevs.org/protectionprofiles/519), used as a general
   compatibility reference for TLS behavior, PSK association with reference
   identifiers, and cryptographic connection audit expectations. X.509-specific
   requirements remain future work for this project.
